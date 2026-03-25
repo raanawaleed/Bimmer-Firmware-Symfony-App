@@ -1,0 +1,29 @@
+{% extends '@EasyAdmin/crud/edit.html.twig' %}
+
+{% block content %}
+    {{ parent() }}
+
+    <div id="preview-box" style="margin-top:20px;">
+        <button onclick="previewFirmware()">Preview Firmware</button>
+        <div id="preview-result"></div>
+    </div>
+
+    <script>
+        async function previewFirmware() {
+            const data = {
+                systemVersionAlt: document.querySelector('#SoftwareVersion_systemVersionAlt').value,
+                hardwareType: document.querySelector('#SoftwareVersion_name').value
+            };
+
+            const res = await fetch('/admin/firmware/preview', {
+                method: 'POST',
+                body: JSON.stringify(data)
+            });
+
+            const json = await res.json();
+
+            document.getElementById('preview-result').innerHTML =
+                json.valid ? '✅ ' + json.message : '❌ ' + json.message;
+        }
+    </script>
+{% endblock %}

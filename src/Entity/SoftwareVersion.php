@@ -32,6 +32,9 @@ class SoftwareVersion
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $gd = null;
 
+    #[ORM\Column(type: Types::TEXT)]
+    private ?string $hardwareType = null; // ST / GD / CIC / NBT / EVO
+
     #[ORM\Column]
     private bool $latest = false;
 
@@ -91,6 +94,18 @@ class SoftwareVersion
     public function setLink(string $link): static
     {
         $this->link = $link;
+
+        return $this;
+    }
+
+    public function getHardwareType(): ?string
+    {
+        return $this->hardwareType;
+    }
+
+    public function setHardwareType(string $hardwareType): static
+    {
+        $this->hardwareType = $hardwareType;
 
         return $this;
     }
