@@ -10,7 +10,7 @@ class SoftwareVersionFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        $data = json_decode(file_get_contents(__DIR__.'/../../softwareversions.json'), true);
+        $data = json_decode(file_get_contents(__DIR__ . '/../../softwareversions.json'), true);
 
         foreach ($data as $item) {
             $sv = new SoftwareVersion();
@@ -22,9 +22,31 @@ class SoftwareVersionFixtures extends Fixture
             $sv->setGd($item['gd'] ?: null);
             $sv->setLatest($item['latest']);
 
+            $sv->setHardwareType($this->detectHardwareType($item));
+
             $manager->persist($sv);
         }
 
         $manager->flush();
+    }
+
+    private function detectHardwareType(array $item): string
+    {
+        $name = strtolower($item['name'] ?? '');
+
+        if (str_contains($name, 'evo')) {
+            return 'EVO';
+        }
+
+        if (str_contains($name, 'cic')) {
+            return 'CIC';
+        }
+
+        if (str_contains($name, 'nbt')) {
+            return 'NBT';
+        }
+
+        // fallback (safe default)
+        return 'NBT';
     }
 }

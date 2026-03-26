@@ -27,10 +27,10 @@ class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
 
-        yield MenuItem::linkToCrud(
+        yield MenuItem::linkToRoute(
             'Software Versions',
             'fa fa-list',
-            SoftwareVersion::class
+            'admin_software_version_index'
         );
     }
 }

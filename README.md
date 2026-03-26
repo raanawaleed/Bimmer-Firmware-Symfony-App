@@ -1,23 +1,49 @@
-# Bimmer Firmware Symfony App
+# 🚗 Bimmer Firmware Management System (Symfony 8)
 
-## Requirements
+## 📌 Overview
+
+This application replaces the legacy firmware download system with a modern Symfony 8 application.
+
+It ensures:
+
+* Correct firmware delivery
+* Zero risk of incorrect installation
+* Easy management for non-technical users
+
+---
+
+## ⚙️ Requirements
 
 * PHP 8.2+
 * Composer
 * MySQL
-* Node.js
+* Node.js (v18+)
+* Symfony CLI (optional)
 
-## Installation
+---
+
+## 🚀 Installation
 
 ```bash
-git clone repo
-cd project
+git clone <repository>
+cd bimmer-firmware
+
 composer install
 npm install
 npm run dev
 ```
 
-## Setup Database
+---
+
+## 🗄️ Database Setup
+
+Edit `.env`:
+
+```
+DATABASE_URL="mysql://root:password@127.0.0.1:3306/bimmer"
+```
+
+Run:
 
 ```bash
 php bin/console doctrine:database:create
@@ -25,49 +51,134 @@ php bin/console doctrine:migrations:migrate
 php bin/console doctrine:fixtures:load
 ```
 
-## Run Project
+---
+
+## ▶️ Run Application
 
 ```bash
 symfony server:start
 ```
 
-## Frontend
+OR
 
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+
+---
+
+## 🌐 Access URLs
+
+### User Page
+
+```
 http://localhost:8000/software-download
+```
 
-## Admin Panel
+### Admin Panel
 
+```
 http://localhost:8000/admin
+```
 
-## Features
+---
 
-* Firmware matching (safe)
-* Admin panel (easy to use)
-* Preview before saving firmware
+## 🧑‍💼 Admin Features
+
+* Add firmware versions
+* Edit firmware versions
+* Delete firmware versions
+* Preview firmware before saving
+* Automatic validation
 * Audit logs (track all changes)
-* Vue.js frontend
 
-## Managing Firmware
+---
 
-1. Go to Admin
-2. Click "Software Versions"
-3. Add / Edit
-4. Use Preview before saving
+## 🔒 Safety System
 
-## Safety
+The system prevents incorrect firmware installation using:
 
-System prevents incorrect firmware installation using:
+* Hardware pattern detection
+* Version normalization
+* Compatibility matching
+* Final safety validation
 
-* Hardware detection
-* Version matching
-* Compatibility validation
+If mismatch occurs:
+→ Download is BLOCKED
 
-## API
+---
 
+## 🔍 API Endpoint
+
+```
 POST /api/software/version
+```
 
-Payload:
+### Example Request:
+
+```json
 {
-"version": "3.3.5",
-"hwVersion": "CPAA_2022.10.10"
+  "version": "3.3.5",
+  "hwVersion": "CPAA_2022.10.10"
 }
+```
+
+---
+
+## 🧪 Testing
+
+### Test Cases
+
+| Scenario         | Expected Result |
+| ---------------- | --------------- |
+| Correct firmware | Download link   |
+| Latest version   | "Up to date"    |
+| Invalid hardware | Error message   |
+| Mismatch         | Blocked         |
+
+---
+
+## 🧾 Audit Logs
+
+Tracks:
+
+* Created firmware
+* Updated firmware
+* Deleted firmware
+* User responsible
+
+---
+
+## 🧠 Architecture
+
+* Symfony 8 (Backend)
+* Vue 3 (Frontend)
+* EasyAdmin v5 (Admin Panel)
+* MySQL (Database)
+
+---
+
+## 📁 Legacy Files
+
+Located in:
+
+```
+/legacy/
+```
+
+Used for:
+
+* Logic reference
+* Initial data import
+
+---
+
+## 🏁 Summary
+
+✔ Safe firmware matching
+✔ Easy admin management
+✔ Modern architecture
+✔ Fully testable locally
+✔ Production-ready solution
+
+---

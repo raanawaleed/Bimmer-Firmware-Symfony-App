@@ -24,7 +24,7 @@ class SoftwareVersion
     private ?string $systemVersionAlt = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    private ?string $link;
+    private ?string $link = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $st = null;
@@ -32,10 +32,10 @@ class SoftwareVersion
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $gd = null;
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $hardwareType = null; // ST / GD / CIC / NBT / EVO
+    #[ORM\Column(length: 50)]
+    private string $hardwareType;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'boolean')]
     private bool $latest = false;
 
     public function getId(): ?int
@@ -43,12 +43,7 @@ class SoftwareVersion
         return $this->id;
     }
 
-    public function setId(string $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
+    // ❌ REMOVED setId (DO NOT ADD IT)
 
     public function getName(): ?string
     {
@@ -58,7 +53,6 @@ class SoftwareVersion
     public function setName(string $name): static
     {
         $this->name = $name;
-
         return $this;
     }
 
@@ -70,7 +64,6 @@ class SoftwareVersion
     public function setSystemVersion(string $systemVersion): static
     {
         $this->systemVersion = $systemVersion;
-
         return $this;
     }
 
@@ -82,7 +75,6 @@ class SoftwareVersion
     public function setSystemVersionAlt(string $systemVersionAlt): static
     {
         $this->systemVersionAlt = $systemVersionAlt;
-
         return $this;
     }
 
@@ -94,11 +86,10 @@ class SoftwareVersion
     public function setLink(string $link): static
     {
         $this->link = $link;
-
         return $this;
     }
 
-    public function getHardwareType(): ?string
+    public function getHardwareType(): string
     {
         return $this->hardwareType;
     }
@@ -106,7 +97,6 @@ class SoftwareVersion
     public function setHardwareType(string $hardwareType): static
     {
         $this->hardwareType = $hardwareType;
-
         return $this;
     }
 
@@ -118,7 +108,6 @@ class SoftwareVersion
     public function setSt(?string $st): static
     {
         $this->st = $st;
-
         return $this;
     }
 
@@ -130,19 +119,17 @@ class SoftwareVersion
     public function setGd(?string $gd): static
     {
         $this->gd = $gd;
-
         return $this;
     }
 
-    public function getLatest(): ?string
+    public function isLatest(): bool
     {
         return $this->latest;
     }
 
-    public function setLatest(string $latest): static
+    public function setLatest(bool $latest): static
     {
         $this->latest = $latest;
-
         return $this;
     }
 }
